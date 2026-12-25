@@ -1,3 +1,5 @@
+<img src="docs/icon.png" width="128" alt="Dynamic Island logo">
+
 # Dynamic Island for Mac
 
 Turns the notch on your MacBook into a Dynamic Island. It stays small and black until you hover, then opens into a glass panel. On screens without a notch it sits at the top as a small tab.
@@ -76,7 +78,7 @@ macOS asks for these when they are needed. The island works without them, minus 
 
 - `./build.sh test` runs the tests.
 - `./build.sh look` also saves pictures of every state and animation to `build/`.
-- `./build.sh screenshots` remakes the pictures on this page.
+- `./build.sh screenshots` remakes the pictures on this page, and `./build.sh icon` the logo.
 
 ## License
 

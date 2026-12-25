@@ -14,9 +14,9 @@ if [[ "$(xcode-select -p)" == *CommandLineTools* && -f $inc/module.modulemap && 
   flags+=(-vfsoverlay build/overlay.yaml)
 fi
 
-if [[ "$1" == test || "$1" == look || "$1" == screenshots ]]; then
+if [[ "$1" == test || "$1" == look || "$1" == screenshots || "$1" == icon ]]; then
   swiftc $flags Tests/*.swift ${(f)"$(ls Sources/*.swift | grep -v main.swift)"} -o build/tests
-  if [[ "$1" == screenshots ]]; then exec ./build/tests screenshots; fi
+  if [[ "$1" == screenshots || "$1" == icon ]]; then exec ./build/tests $1; fi
   # Tests and pictures do not depend on each other, so they run together.
   if [[ "$1" == look ]]; then ./build/tests pictures & fi
   code=0; ./build/tests || code=$?
@@ -25,9 +25,10 @@ if [[ "$1" == test || "$1" == look || "$1" == screenshots ]]; then
 fi
 
 app="build/Dynamic Island.app"
-mkdir -p "$app/Contents/MacOS"
+mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 swiftc $flags -O -whole-module-optimization Sources/*.swift -o "$app/Contents/MacOS/DynamicIsland"
 cp Info.plist "$app/Contents/Info.plist"
+cp AppIcon.icns "$app/Contents/Resources/"
 
 # A real signing identity keeps the macOS permissions valid between builds.
 id=$(security find-identity -v -p codesigning | awk '/^ *1\)/{print $2}')

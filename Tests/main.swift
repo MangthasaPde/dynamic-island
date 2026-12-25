@@ -4,6 +4,7 @@ import SwiftUI
 var failures = 0
 func check(_ ok: Bool, _ what: String) { print(ok ? "ok   " : "FAIL ", what); if !ok { failures += 1 } }
 
+if CommandLine.arguments.contains("icon") { MainActor.assumeIsolated { makeIcon() }; exit(0) }
 if CommandLine.arguments.contains("screenshots") { MainActor.assumeIsolated { takeScreenshots() }; exit(0) }
 if CommandLine.arguments.contains("pictures") { MainActor.assumeIsolated { takeAllPictures() }; exit(0) }
 
