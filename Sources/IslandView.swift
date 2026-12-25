@@ -256,10 +256,15 @@ struct IslandView: View {
     private var empty: some View {
         VStack(spacing: 10) {
             Text("Nothing playing").font(.system(size: 14, weight: .semibold))
-            Button("Open Spotify", action: model.openSpotify)
-                .buttonStyle(.plain).font(.system(size: 13, weight: .medium))
-                .padding(.horizontal, 14).padding(.vertical, 7)
-                .background(.white.opacity(0.16), in: Capsule())
+            HStack(spacing: 8) {
+                ForEach(MusicApp.allCases.filter { $0.url != nil }, id: \.self) { app in
+                    Button { model.openMusic(app) } label: {
+                        Text("Open \(app.name)").font(.system(size: 13, weight: .medium))
+                            .padding(.horizontal, 14).padding(.vertical, 7)
+                            .background(.white.opacity(0.16), in: Capsule()).contentShape(Capsule())
+                    }.buttonStyle(PressStyle())
+                }
+            }
         }.frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
@@ -372,8 +377,8 @@ struct MusicPanel: View {
                 Bars(playing: track.isPlaying, color: model.accent)
             }
             .contentShape(Rectangle())
-            .onTapGesture(perform: model.openSpotify)
-            .help("Open Spotify")
+            .onTapGesture { model.openMusic(model.musicApp) }
+            .help("Open \(model.musicApp.name)")
             Scrubber(track: track, color: model.accent, seek: model.seek)
             HStack(spacing: 30) {
                 control("Previous", "backward.fill", 16, model.previous)

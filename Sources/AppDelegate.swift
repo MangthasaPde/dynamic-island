@@ -4,7 +4,7 @@ import ServiceManagement
 
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let model = IslandModel()
-    private var spotify: Spotify!
+    private var music: Music!
     private var calls: Calls!
     private var siri: Siri!
     private var calendar: CalendarFeed!
@@ -33,7 +33,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if NSRunningApplication.runningApplications(withBundleIdentifier: Bundle.main.bundleIdentifier ?? "")
             .contains(where: { $0 != me }) { return NSApp.terminate(nil) }
 
-        spotify = Spotify(model: model)
+        music = Music(model: model)
         calls = Calls(model: model)
         siri = Siri(model: model)
         calendar = CalendarFeed(model: model)
@@ -102,7 +102,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             menu.addItem(item)
         }
         if !Calls.hasAccessibility { add("Allow Incoming Calls…", #selector(allowCalls)) }
-        if spotify.permissionDenied { add("Allow Spotify Control…", #selector(allowSpotify)) }
+        for app in music.denied { add("Allow \(app.name) Control…", #selector(allowMusic)) }
         if menu.numberOfItems > 0 { menu.addItem(.separator()) }
         let previews = NSMenu()
         add("Call", #selector(previewCall), to: previews)
@@ -123,7 +123,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     @objc private func allowCalls() { Calls.askForAccessibility() }
-    @objc private func allowSpotify() {
+    @objc private func allowMusic() {
         NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Automation")!)
     }
     @objc private func toggleBuiltIn() { builtInOnly.toggle(); rebuildWindows() }

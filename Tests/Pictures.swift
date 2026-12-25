@@ -158,6 +158,7 @@ import SwiftUI
             m.level = LevelNotice(kind: .brightness, value: 0.3)
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { m.level = LevelNotice(kind: .volume, value: 0.6, muted: true) }
         })])
+    takeAnimation("nothing", every: 0.12, [("nothing", { m, ui in m.track = nil; m.showsMusic = false; ui.hovering = true }), ("away", { $1.hovering = false })])
     takeAnimation("shelf", every: 0.12, [("files", { m, ui in m.page = .shelf; m.shelf = items; ui.hovering = true }), ("away", { $1.hovering = false })])
     takeAnimation("drop", every: 0.12, [("incoming", { m, ui in m.filesIncoming = true; ui.hovering = true }),
                                         ("dropped", { m, _ in m.filesIncoming = false; m.page = .shelf; m.shelf = [items[0]] })])

@@ -5,7 +5,7 @@ struct TabStrip: View {
     @ObservedObject var model: IslandModel
     var body: some View {
         HStack(spacing: 2) {
-            tab("Spotify", "music.note", .music)
+            tab("Music", "music.note", .music)
             tab("Calendar", "calendar", .calendar)
             tab("Timer", "timer", .timer)
             Spacer()

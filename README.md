@@ -12,7 +12,7 @@ When you're not hovering, it shows only what matters right now:
 
 ## What it does
 
-- **Spotify:** album art, playback buttons and a scrubber.
+- **Music:** album art, playback buttons and a scrubber for Spotify and Apple Music. It follows whichever started playing last.
 - **Calls:** shows who is calling, with Accept and Decline, for FaceTime, iPhone and WhatsApp calls. Shows running calls in other apps too.
 - **Calendar:** your next events. Five minutes before one starts, it counts down and offers Join for Zoom, Google Meet, Teams, Webex, FaceTime and WhatsApp links.
 - **Timer:** counts down beside the notch and chimes when it ends.
@@ -59,13 +59,13 @@ macOS asks for these when they are needed. The island works without them, minus 
 
 | Permission | What it is for |
 | --- | --- |
-| Automation > Spotify | Album art and the playback buttons |
+| Automation > Spotify, Music | Album art and the playback buttons |
 | Accessibility | Reading call banners, to show the caller and press Accept or Decline |
 | Calendars | Your next events. Asked when you click Allow Calendar |
 
 ## Using it
 
-- Hover to open the island. The icons beside the notch switch between Spotify, Calendar, Timer and Shelf.
+- Hover to open the island. The icons beside the notch switch between Music, Calendar, Timer and Shelf.
 - Right-click the island, or use the capsule icon in the menu bar, for options. **Preview** shows calls, meetings, charging and more without waiting for a real one.
 
 ## Good to know

@@ -12,5 +12,5 @@
 <key>LSMinimumSystemVersion</key><string>14.4</string>
 <key>LSUIElement</key><true/>
 <key>NSCalendarsFullAccessUsageDescription</key><string>Shows your next events in the island.</string>
-<key>NSAppleEventsUsageDescription</key><string>Shows the album art and controls playback in Spotify.</string>
+<key>NSAppleEventsUsageDescription</key><string>Shows the album art and controls playback in Spotify and Apple Music.</string>
 </dict></plist>

@@ -51,6 +51,7 @@ final class IslandModel: ObservableObject {
     var draggingOut = false
     @Published var siriActive = false
     @Published var track: Track?
+    @Published var musicApp = MusicApp.spotify
     @Published var artwork: NSImage?
     @Published var accent: Color = .green
     @Published var showsMusic = false
@@ -61,7 +62,7 @@ final class IslandModel: ObservableObject {
     var next: () -> Void = {}
     var previous: () -> Void = {}
     var seek: (Double) -> Void = { _ in }
-    var openSpotify: () -> Void = {}
+    var openMusic: (MusicApp) -> Void = { _ in }
     var callSiri: () -> Void = {}
     var allowCalendar: () -> Void = {}
     var openCalendar: () -> Void = {}

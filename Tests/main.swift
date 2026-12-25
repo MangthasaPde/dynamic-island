@@ -54,10 +54,40 @@ check(CallMatcher.ring(in: mail) == nil, "ordinary notification ignored")
 check(CallMatcher.ring(in: UINode(children: [text("Lunch"), button("Accept"), button("Maybe"), button("Decline")])) == nil, "calendar invitation ignored")
 
 // Spotify
-let parsed = Spotify.parse("playing\nspotify:track:1\nSong\nBand\n200000\n12,5\nhttps://i.scdn.co/a\n", now: t0)
+let parsed = MusicApp.spotify.parse("playing\nspotify:track:1\nSong\nBand\n200000\n12,5\nhttps://i.scdn.co/a\n", now: t0)
 check(parsed?.0.duration == 200 && parsed?.0.position == 12.5 && parsed?.1 == "https://i.scdn.co/a", "Spotify reply parsed")
 check(parsed?.0.position(at: t0 + 10) == 22.5 && parsed?.0.position(at: t0 + 999) == 200, "position advances and stops at the end")
-check(Spotify.parse("stopped\n", now: t0) == nil, "stopped Spotify ignored")
+check(MusicApp.spotify.parse("stopped\n", now: t0) == nil, "stopped Spotify ignored")
+
+// Apple Music
+do {
+    let am = MusicApp.appleMusic
+    let read = am.parse("playing\n\nSong\nBand\n200,5\n12.5\nAlbum\n", now: t0)?.0
+    let told = am.track(from: ["Player State": "Playing", "Name": "Song", "Artist": "Band", "Album": "Album", "Total Time": 200_500], now: t0)
+    check(read?.duration == 200.5 && read?.position == 12.5 && read?.isPlaying == true, "Apple Music reply parsed")
+    check(told?.id == read?.id && told?.duration == 200.5, "both Apple Music channels agree on the song")
+    check(am.parse("paused\n\n\n\n0\n33\n", now: t0).map { $0.0.title.isEmpty && $0.0.position == 33 && !$0.0.isPlaying } == true, "position read when the song cannot be")
+    check(am.parse("stopped\n\n\n\n0\n0\n", now: t0) == nil && am.track(from: ["Player State": "Stopped"], now: t0) == nil, "stopped Apple Music ignored")
+    check(MusicApp.spotify.track(from: ["Player State": "Paused", "Track ID": "spotify:track:1", "Name": "Song", "Duration": 200_000, "Playback Position": 5.5], now: t0)
+        .map { $0.id == "spotify:track:1" && $0.duration == 200 && $0.position == 5.5 && !$0.isPlaying } == true, "Spotify announcement parsed")
+    check(MusicApp.imageData("«data tdtaFFd8FF00»\n") == Data([0xFF, 0xD8, 0xFF, 0]) && MusicApp.imageData("\n") == nil && MusicApp.imageData("«data tdtaXY»") == nil, "artwork decoded")
+    for app in MusicApp.allCases where app.url != nil { // compiles without running or controlling anything
+        for body in [app.stateScript, "playpause\nnext track\nset player position to 5"] + (app == am ? [MusicApp.artworkScript, "back track"] : ["previous track"]) {
+            var error: NSDictionary?
+            let ok = NSAppleScript(source: "tell application id \"\(app.bundleID)\"\n\(body)\nend tell")!.compileAndReturnError(&error)
+            check(ok, "\(app.name) script is valid \(error ?? [:])")
+        }
+    }
+    var c = PlayerChoice()
+    c.update(.appleMusic, .none); check(c.current == nil, "nothing to follow")
+    c.update(.spotify, .playing); c.update(.appleMusic, .paused); check(c.current == .spotify, "a paused app does not take over")
+    c.update(.appleMusic, .playing); check(c.current == .appleMusic, "the last to start wins")
+    c.update(.spotify, .playing); check(c.current == .appleMusic, "a new song in the other app does not steal it")
+    c.update(.appleMusic, .paused); check(c.current == .spotify, "pausing one shows the other still playing")
+    c.update(.spotify, .paused); check(c.current == .spotify, "pausing keeps the last one")
+    c.update(.spotify, .none); check(c.current == .appleMusic, "quitting falls back to the other")
+    c.update(.appleMusic, .none); check(c.current == nil, "and then to nothing")
+}
 
 // Calendar
 let day = Calendar.current.startOfDay(for: t0), noon = day + 12 * 3600
