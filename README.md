@@ -77,3 +77,7 @@ macOS asks for these when they are needed. The island works without them, minus 
 - `./build.sh test` runs the tests.
 - `./build.sh look` also saves pictures of every state and animation to `build/`.
 - `./build.sh screenshots` remakes the pictures on this page.
+
+## License
+
+[MIT](LICENSE)
