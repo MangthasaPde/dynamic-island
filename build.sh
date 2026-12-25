@@ -14,8 +14,9 @@ if [[ "$(xcode-select -p)" == *CommandLineTools* && -f $inc/module.modulemap && 
   flags+=(-vfsoverlay build/overlay.yaml)
 fi
 
-if [[ "$1" == test || "$1" == look ]]; then
+if [[ "$1" == test || "$1" == look || "$1" == screenshots ]]; then
   swiftc $flags Tests/*.swift ${(f)"$(ls Sources/*.swift | grep -v main.swift)"} -o build/tests
+  if [[ "$1" == screenshots ]]; then exec ./build/tests screenshots; fi
   # Tests and pictures do not depend on each other, so they run together.
   if [[ "$1" == look ]]; then ./build/tests pictures & fi
   code=0; ./build/tests || code=$?
